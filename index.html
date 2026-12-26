@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Card</title>
+<meta name="claude:search" content="A web Christmas greeting card with falling snow, Santa and Rudolph in a sleigh, a decorated tree, and a warm holiday message in Korean and English. Viewers can toggle the snow on and off. Styled as a festive e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night-1: #0b2a2a;
+    --night-2: #13403c;
+    --card: #fbf6ea;
+    --ink: #2b2a26;
+    --red: #b5312b;
+    --green: #1f6b4f;
+    --gold: #c9a34a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Noto Sans KR", system-ui, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(ellipse at top, var(--night-2), var(--night-1) 70%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 24px;
+  }
+  #snow {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .card {
+    position: relative;
+    z-index: 1;
+    width: min(440px, 100%);
+    background: var(--card);
+    border-radius: 18px;
+    padding: 34px 28px 26px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 0 0 6px #fbf6ea, inset 0 0 0 7px var(--gold);
+    animation: rise .9s ease-out both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+  }
+  .tree { width: 150px; height: 170px; margin: 0 auto; display: block; }
+  .scene { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto 4px; }
+  .ride { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+  }
+  .tree .star { transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px #ffe27a); }
+    50%      { opacity: .55; filter: drop-shadow(0 0 10px #ffe27a); }
+  }
+  .bulb { animation: blink 3s ease-in-out infinite; }
+  .bulb:nth-child(3n+2) { animation-delay: .6s; }
+  .bulb:nth-child(3n)   { animation-delay: 1.2s; }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .35; }
+  }
+  h1 {
+    font-family: "Mountains of Christmas", cursive;
+    font-size: 46px;
+    line-height: 1.1;
+    margin: 10px 0 2px;
+    color: var(--red);
+    text-shadow: 0 1px 0 #fff;
+  }
+  .ko {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green);
+    margin: 0 0 18px;
+  }
+  .rule {
+    height: 2px;
+    width: 120px;
+    margin: 0 auto 18px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  p.msg {
+    font-size: 16px;
+    line-height: 1.75;
+    margin: 0 0 14px;
+  }
+  p.msg.en {
+    font-size: 14px;
+    color: #5a5346;
+    font-style: italic;
+  }
+  .sign {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--green);
+    font-weight: 500;
+  }
+  .sign span { display: block; font-size: 13px; color: #7a7263; font-weight: 400; margin-top: 2px; }
+  .toggle {
+    margin-top: 22px;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 14px;
+    color: #fff;
+    background: var(--green);
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .toggle:hover { background: #185a42; transform: translateY(-1px); }
+  .toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="card" role="article" aria-label="Christmas greeting card">
+  <svg class="scene" viewBox="0 0 300 130" role="img" aria-label="Santa riding a sleigh pulled by reindeer, with Rudolph leading">
+    <defs>
+      <g id="deer">
+        <g stroke="#5a3a1e" stroke-width="3" stroke-linecap="round">
+          <line x1="-14" y1="90" x2="-18" y2="106"/><line x1="-8" y1="90" x2="-10" y2="106"/>
+          <line x1="6" y1="90" x2="8" y2="106"/><line x1="12" y1="90" x2="16" y2="106"/>
+        </g>
+        <circle cx="-22" cy="78" r="2.5" fill="#fbf6ea"/>
+        <ellipse cx="0" cy="80" rx="22" ry="12" fill="#8a5a33"/>
+        <path d="M12 76 L20 66" stroke="#8a5a33" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="22" cy="64" r="7.5" fill="#8a5a33"/>
+        <path d="M20 58 L16 48 M16 52 L11 47 M18 50 L23 44 M22 55 L28 49" stroke="#5a3a1e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="29" cy="66" r="2.4" fill="#2b1a10"/>
+        <circle cx="24" cy="62" r="1.2" fill="#2b1a10"/>
+      </g>
+    </defs>
+    <g fill="#fbf6ea" opacity=".8">
+      <circle cx="20" cy="20" r="1.5"/><circle cx="270" cy="14" r="1.5"/><circle cx="150" cy="10" r="1.2"/><circle cx="60" cy="36" r="1"/><circle cx="250" cy="40" r="1.2"/>
+    </g>
+    <g class="ride">
+      <use href="#deer" x="40"/>
+      <use href="#deer" x="95"/>
+      <use href="#deer" x="150"/>
+      <circle cx="179" cy="66" r="7" fill="#ff4040" opacity=".35"/>
+      <circle cx="179" cy="66" r="3.2" fill="#ff1f1f"/>
+      <line x1="172" y1="80" x2="192" y2="86" stroke="#5a3a1e" stroke-width="2"/>
+      <path d="M192 86 H262 Q270 86 266 98 Q262 106 250 106 H196 Q190 106 190 100 Z" fill="#b5312b"/>
+      <path d="M270 86 Q284 80 280 64" stroke="#c9a34a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="225" cy="82" rx="12" ry="13" fill="#b5312b"/>
+      <rect x="213" y="86" width="24" height="4" fill="#2b2a26"/>
+      <circle cx="227" cy="64" r="8" fill="#f3c9a0"/>
+      <path d="M219 66 Q227 84 235 66 Q231 72 227 70 Q223 72 219 66 Z" fill="#fbf6ea"/>
+      <path d="M219 60 Q222 40 246 36 Q238 48 236 60 Z" fill="#b5312b"/>
+      <rect x="217" y="58" width="22" height="4" rx="2" fill="#fbf6ea"/>
+      <circle cx="246" cy="36" r="3.5" fill="#fbf6ea"/>
+      <circle cx="230" cy="62" r="1.1" fill="#2b2a26"/>
+      <line x1="211" y1="82" x2="176" y2="68" stroke="#5a3a1e" stroke-width="1"/>
+      <circle cx="212" cy="84" r="2.5" fill="#f3c9a0"/>
+      <line x1="186" y1="111" x2="276" y2="111" stroke="#c9a34a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <svg class="tree" viewBox="0 0 150 170" aria-hidden="true">
+    <rect x="66" y="142" width="18" height="22" rx="3" fill="#7a4a24"/>
+    <path d="M75 14 L108 62 L94 62 L124 104 L108 104 L138 146 L12 146 L42 104 L26 104 L56 62 L42 62 Z" fill="#1f6b4f"/>
+    <path d="M75 14 L108 62 L94 62 L124 104 L108 104 L138 146 L12 146 L42 104 L26 104 L56 62 L42 62 Z" fill="none" stroke="#174f3a" stroke-width="2"/>
+    <g fill="#fbf6ea" opacity=".9">
+      <circle cx="50" cy="124" r="2.4"/><circle cx="105" cy="120" r="2.4"/><circle cx="75" cy="92" r="2.4"/>
+      <circle cx="60" cy="48" r="0"/>
+    </g>
+    <g>
+      <circle class="bulb" cx="62" cy="80" r="4" fill="#f4c542"/>
+      <circle class="bulb" cx="90" cy="82" r="4" fill="#b5312b"/>
+      <circle class="bulb" cx="44" cy="126" r="4" fill="#f4c542"/>
+      <circle class="bulb" cx="76" cy="122" r="4" fill="#4fa3d9"/>
+      <circle class="bulb" cx="108" cy="128" r="4" fill="#b5312b"/>
+    </g>
+    <polygon class="star" points="75,2 80,14 93,14 83,22 87,34 75,27 63,34 67,22 57,14 70,14" fill="#f4c542"/>
+  </svg>
+
+  <h1>Merry Christmas</h1>
+  <p class="ko">메리 크리스마스</p>
+  <div class="rule"></div>
+
+  <p class="msg">올해도 따뜻한 순간들을 함께해 주셔서 고마워요.<br>
+  2026년의 나를 지켜준 그대,<br>
+  반짝이는 크리스마스와 행복이 가득한 새해 보내세요.^^</p>
+
+  <div class="sign">
+    With love
+    <span>from 너의 친구 복이가</span>
+  </div>
+
+  <button class="toggle" id="toggle" type="button" aria-pressed="true">❄ 눈 끄기</button>
+</main>
+
+<script>
+  (function () {
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    const btn = document.getElementById('toggle');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, flakes = [], running = !reduce, rafId = null;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(160, (w * h) / 9000));
+      flakes = Array.from({ length: count }, () => newFlake(true));
+    }
+
+    function newFlake(initial) {
+      return {
+        x: Math.random() * w,
+        y: initial ? Math.random() * h : -10,
+        r: 1 + Math.random() * 2.8,
+        vy: 0.4 + Math.random() * 1.1,
+        drift: Math.random() * Math.PI * 2,
+        sway: 0.3 + Math.random() * 0.6,
+        alpha: 0.5 + Math.random() * 0.5
+      };
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.drift += 0.01;
+        f.y += f.vy;
+        f.x += Math.sin(f.drift) * f.sway;
+        if (f.y > h + 5) Object.assign(f, newFlake(false));
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(255,255,255,' + f.alpha + ')';
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = running ? requestAnimationFrame(frame) : null;
+    }
+
+    function setRunning(on) {
+      running = on;
+      btn.textContent = on ? '❄ 눈 끄기' : '❄ 눈 켜기';
+      btn.setAttribute('aria-pressed', String(on));
+      if (on && !rafId) rafId = requestAnimationFrame(frame);
+      if (!on) { cancelAnimationFrame(rafId); rafId = null; ctx.clearRect(0, 0, w, h); }
+    }
+
+    btn.addEventListener('click', () => setRunning(!running));
+    window.addEventListener('resize', resize);
+    resize();
+    if (!reduce) {
+      rafId = requestAnimationFrame(frame);
+    } else {
+      setRunning(false);
+    }
+    if (reduce) { btn.textContent = '❄ 눈 켜기'; btn.setAttribute('aria-pressed', 'false'); }
+  })();
+</script>
+</body>
+</html>
